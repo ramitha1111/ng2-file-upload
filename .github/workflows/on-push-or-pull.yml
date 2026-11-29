@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "on-push-or-pull.yml"
+# Estimated savings: ~2 min/run
+#
 name: on-pull-request-or-push
 
 on:
@@ -7,6 +12,10 @@ on:
     branches:
       - development
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   NX_BRANCH: ${{ github.event.number }}
   NX_RUN_GROUP: ${{ github.run_id }}
